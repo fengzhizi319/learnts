@@ -9,7 +9,7 @@ interface TodoItem {
 }
 
 export function runSandboxDemo(): void {
-  printSection('15 Sandbox：自由修改这里，观察 TypeScript 类型提示')
+  printSection('11 Sandbox：自由修改这里，观察 TypeScript 类型提示')
 
   const todoList: TodoItem[] = [
     { id: 1, title: '阅读 01-primitives.ts', status: 'done' },
@@ -21,5 +21,3 @@ export function runSandboxDemo(): void {
   printResult('sandbox 数据', todoList)
   printResult('已完成数量', finishedCount)
 }
-
-
