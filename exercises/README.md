@@ -1,6 +1,6 @@
-# 第二阶段 / 第三阶段练习说明
+# 第二阶段 / 第三阶段 / 第四阶段练习说明
 
-这一份说明对应第二阶段进阶主题 + 第三阶段高级类型主题：
+这一份说明对应第二阶段进阶主题 + 第三阶段高级类型主题 + 第四阶段工程化实践：
 
 - `src/07-advanced-type-guards.ts`
 - `src/08-namespaces.ts`
@@ -10,6 +10,11 @@
 - `src/12-conditional-infer.ts`
 - `src/13-utility-types.ts`
 - `src/14-advanced-generics-practice.ts`
+- `src/main.ts`
+- `vite.config.mjs`
+- `vitest.config.mjs`
+- `eslint.config.mjs`
+- `.prettierrc.json`
 
 ## 推荐练习顺序
 
@@ -115,5 +120,38 @@ npm test
 - `keyof` + 泛型约束如何让 API 更安全
 - mapped types 如何描述 handler 存储结构
 - 为什么高级类型最终要回到“真实可用的接口设计”上
+
+### 15 浏览器预览入口
+
+重点理解：
+
+- 为什么同一个 TypeScript 学习工程可以同时拥有 CLI 与 Browser 两种入口
+- `src/main.ts` 如何组织阶段卡片、按钮和日志区
+- 如何把已有示例函数复用到浏览器页面里
+
+### 16 Vitest 测试体系
+
+重点理解：
+
+- `describe` / `it` / `expect`
+- 为什么标准测试框架比自定义脚本更适合长期维护
+- 如何为新功能补测试
+
+### 17 ESLint + Prettier
+
+重点理解：
+
+- Lint 和 Format 的职责边界
+- 为什么教学代码有时要对特定文件单独放宽规则
+- 工程里如何通过配置文件固化团队约定
+
+### 18 聚合脚本与工程检查
+
+重点理解：
+
+- `npm run check` 为什么是高价值命令
+- `typecheck`、`lint`、`test` 各自负责什么
+- `build:cli` 与 `build:web` 为什么分开设计
+
 
 

@@ -9,6 +9,7 @@ type Exercise = {
 // 1~4 是第一阶段基础语法
 // 5~8 是第二阶段进阶语法
 // 9~12 是第三阶段高级类型
+// 13~16 是第四阶段工程化实践
 const exercises: Exercise[] = [
   {
     title: '练习 1：给变量补充类型标注',
@@ -81,6 +82,30 @@ const exercises: Exercise[] = [
     targetFile: 'src/14-advanced-generics-practice.ts',
     goal: '新增 `once()`、`off()` 或 `emitMany()` 等方法，并保持事件名与 payload 的类型绑定。',
     hints: ['重点是让 `eventName` 和 `payload` 继续关联', '可以复用 `EventName<TEventMap>` 和 `EventPayload<TEventMap, K>`']
+  },
+  {
+    title: '练习 13：给浏览器页面加一个新卡片或新按钮',
+    targetFile: 'src/main.ts',
+    goal: '在第四阶段的 Vite 页面中新增一个交互项，例如“只运行装饰器章节”或“显示推荐命令”。',
+    hints: ['先看 `stages` 数组的数据结构', '再看按钮事件和 `runStageById()` 的关联方式']
+  },
+  {
+    title: '练习 14：再补一条 Vitest 测试',
+    targetFile: 'tests/run-tests.ts',
+    goal: '为一个你新加的类型工具、函数或事件总线能力补一条测试。',
+    hints: ['保持 `describe` / `it` 的结构', '尽量让测试名写出业务意图']
+  },
+  {
+    title: '练习 15：调整 ESLint 规则并观察效果',
+    targetFile: 'eslint.config.mjs',
+    goal: '给某类文件加一个规则例外，或者启用一个你想尝试的新规则。',
+    hints: ['先理解为什么 `namespace` 和装饰器示例需要单独处理', '修改后执行 `npm run lint`']
+  },
+  {
+    title: '练习 16：调整 Prettier 配置',
+    targetFile: '.prettierrc.json',
+    goal: '修改格式化策略，例如切换单双引号或 trailing comma，然后运行格式检查。',
+    hints: ['修改后执行 `npm run format:check` 或 `npm run format`', '观察它和 ESLint 在职责上的区别']
   }
 ]
 
@@ -100,6 +125,8 @@ console.log('2. 再打开上面的目标文件动手修改')
 console.log('3. 每改一次都执行 `npm run typecheck` 验证类型是否正确')
 console.log('4. 第二阶段推荐重点阅读：`src/07-advanced-type-guards.ts` 到 `src/10-decorators.ts`')
 console.log('5. 第三阶段推荐重点阅读：`src/11-keyof-mapped-types.ts` 到 `src/14-advanced-generics-practice.ts`')
+console.log('6. 第四阶段推荐重点阅读：`src/main.ts`、`vite.config.mjs`、`vitest.config.mjs`、`eslint.config.mjs`')
+
 
 
 

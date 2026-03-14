@@ -34,6 +34,7 @@ import {
 
 function expectType<T>(_value: T): void {
   // 这里只需要编译通过，不需要运行时逻辑。
+  void _value
 }
 
 const theme: ThemeValue = 'dark'
@@ -114,4 +115,5 @@ const loginPayload: EventPayload<LearningEventMap, 'login'> = {
 expectType<string>(loginPayload.userId)
 
 export {}
+
 

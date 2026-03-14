@@ -10,7 +10,7 @@ type Constructor<T = object> = new (...args: any[]) => T
 // 类装饰器工厂：
 // 它本身先接收配置参数，返回真正的装饰器函数。
 export function attachCategory(category: string) {
-  return function (target: Function): void {
+  return function (target: Constructor): void {
     // 注意：装饰器运行在“类定义阶段”，不是实例创建时。
     // 这里把 category 挂到原型上，这样每个实例都能访问到它。
     Object.defineProperty(target.prototype, 'category', {
@@ -101,5 +101,6 @@ export function runDecoratorsLesson(): void {
   printResult('freeze 装饰器后的配置状态', safeConfig.enabled)
   printResult('freeze 装饰器后的对象是否 sealed', Object.isSealed(safeConfig))
 }
+
 
 

@@ -1,6 +1,6 @@
 # TypeScript 学习测试工程
 
-这是一个适合**从零开始学习 TypeScript**，并逐步过渡到**第二阶段进阶语法**、**第三阶段高级类型**的小型实验项目。
+这是一个适合**从零开始学习 TypeScript**，并逐步过渡到**第二阶段进阶语法**、**第三阶段高级类型**、**第四阶段工程化实践**的小型实验项目。
 
 目标不是做复杂业务，而是把常用、重要、最值得先掌握的 TS 语法拆成可运行的小章节，方便你一边看、一边改、一边验证。
 
@@ -31,9 +31,16 @@
 13. **utility types**：内置工具类型、自定义工具类型、键过滤与重映射
 14. **高级泛型实战**：强类型事件总线、事件名到 payload 的类型绑定
 
+### 第四阶段：工程化版
+
+15. **Vite 浏览器预览**：新增 Web 入口，既能保留 CLI 学习方式，也能在浏览器中总览阶段结构并点击运行示例
+16. **Vitest 测试体系**：把运行时测试迁移到标准测试框架
+17. **ESLint + Prettier**：引入代码质量与格式化工具
+18. **工程化脚本**：补充 `lint`、`format`、`check`、`dev:web`、`build:web`、`preview` 等脚本
+
 ### 自由实验区
 
-15. **Sandbox**：自由试验区，方便自己改代码观察类型提示
+19. **Sandbox**：自由试验区，方便自己改代码观察类型提示
 
 ## 目录结构
 
@@ -59,7 +66,9 @@ learnts/
 │  ├─ 12-conditional-infer.ts
 │  ├─ 13-utility-types.ts
 │  ├─ 14-advanced-generics-practice.ts
+│  ├─ main.ts              # 第四阶段浏览器入口
 │  ├─ sandbox.ts
+│  ├─ styles.css
 │  ├─ lib/
 │  │  └─ calculator.ts
 │  ├─ types/
@@ -68,9 +77,15 @@ learnts/
 │     └─ lesson.ts
 ├─ exercises/
 │  ├─ index.ts             # 练习任务清单
-│  └─ README.md            # 第二阶段练习说明
+│  └─ README.md            # 第二、三、四阶段练习说明
+├─ index.html              # Vite 入口 HTML
+├─ vite.config.mjs
+├─ vitest.config.mjs
+├─ eslint.config.mjs
+├─ .prettierrc.json
+├─ .prettierignore
 └─ tests/
-   ├─ run-tests.ts         # 运行时行为测试
+   ├─ run-tests.ts         # Vitest 运行时测试
    └─ type-smoke.ts        # 第三阶段类型烟雾测试（由 typecheck 覆盖）
 ```
 
@@ -113,6 +128,20 @@ npm run start
 npm test
 ```
 
+### 6) 启动浏览器预览（第四阶段）
+
+```bash
+npm run dev:web
+```
+
+### 7) 运行 Lint / 格式化 / 工程化检查
+
+```bash
+npm run lint
+npm run format:check
+npm run check
+```
+
 ## 推荐学习顺序
 
 建议你按下面顺序学习：
@@ -122,9 +151,10 @@ npm test
 3. 按顺序读到 `src/06-async.ts`
 4. 继续进入第二阶段：`src/07-advanced-type-guards.ts` -> `src/10-decorators.ts`
 5. 再进入第三阶段：`src/11-keyof-mapped-types.ts` -> `src/14-advanced-generics-practice.ts`
-6. 最后去 `src/sandbox.ts` 自己修改
-7. 配合 `npm run exercise` 做小练习
-8. 每次修改后执行 `npm run typecheck`
+6. 最后进入第四阶段：查看 `src/main.ts`、`vite.config.mjs`、`vitest.config.mjs`、`eslint.config.mjs`
+7. 再去 `src/sandbox.ts` 自己修改
+8. 配合 `npm run exercise` 做小练习
+9. 每次修改后执行 `npm run check`
 
 ## 推荐动手方式
 
@@ -142,6 +172,9 @@ npm test
 - 给 `src/12-conditional-infer.ts` 新增一个自己的 `infer` 提取类型
 - 给 `src/13-utility-types.ts` 新增一个自定义工具类型
 - 给 `src/14-advanced-generics-practice.ts` 的 `TypedEventBus` 扩展一个高级能力
+- 给 `src/main.ts` 的浏览器页面再新增一个交互面板
+- 给 `tests/run-tests.ts` 再补一条 Vitest 用例
+- 调整 `eslint.config.mjs` 或 `.prettierrc.json`，观察工程规则如何影响代码风格
 - 在 `src/sandbox.ts` 里故意写错类型，观察编辑器报错
 
 ## 第二阶段重点说明
@@ -199,6 +232,39 @@ TypeScript 需要有人告诉它：这个东西长什么样。
 因为高级类型如果只停留在“语法演示”，很容易学完就忘。
 而像 `TypedEventBus` 这样的例子，会把类型系统和 API 设计联系起来，更接近真实开发。
 
+## 第四阶段重点说明
+
+第四阶段的核心目标不是再增加新的 TS 语法，而是把前面学到的内容放进更真实的工程环境里。
+
+### 1. 为什么要保留 CLI，又新增 Vite？
+
+因为 CLI 很适合按章节顺序运行、观察控制台输出；
+而 Vite 更适合做浏览器预览、页面交互和工程化开发体验。
+两者并存，可以同时覆盖“学习效率”和“工程认知”。
+
+### 2. 为什么测试要换成 Vitest？
+
+因为它更贴近现代前端 / TypeScript 工程里的标准测试方式。
+学习时尽早接触标准测试框架，会比长期停留在自定义脚本更有迁移价值。
+
+### 3. ESLint 和 Prettier 分别负责什么？
+
+- **ESLint**：更偏向代码质量、潜在问题、风格约束
+- **Prettier**：更偏向统一格式，不让团队在缩进和标点上浪费时间
+
+### 4. `npm run check` 为什么重要？
+
+因为它把“类型检查 + Lint + 测试”串起来了。
+在真实项目里，这种聚合命令很常见，也是提交代码前最值得先跑的一步。
+
+### 5. 浏览器页面学什么？
+
+不是为了做一个复杂前端，而是帮助你理解：
+
+- 一个 TS 项目如何增加 Web 入口
+- 一份学习代码如何同时服务 CLI 和 Browser
+- 工具链接入后，开发体验会发生什么变化
+
 ## 这个工程适合什么阶段？
 
 - 你已经会一点 JavaScript，准备开始系统学 TS
@@ -207,7 +273,9 @@ TypeScript 需要有人告诉它：这个东西长什么样。
 
 如果后面你愿意，我还可以继续把这个工程扩展成：
 
-- **第四阶段**：配上 Vite / Vitest / ESLint 的工程化版本
+- **第五阶段**：接入 React / Vue 版本的组件化学习页面
+- **第六阶段**：加入 CI、GitHub Actions、发布预览与更完整的工程实践
+
 
 
 

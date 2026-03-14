@@ -5,12 +5,21 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx src/index.ts",
+    "dev:web": "vite",
     "exercise": "tsx exercises/index.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "npm run build:cli && npm run build:web",
+    "build:cli": "tsc -p tsconfig.json",
+    "build:web": "vite build",
     "start": "node dist/src/index.js",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "tsx tests/run-tests.ts",
-    "clean": "rm -rf dist"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "clean": "rm -rf dist dist-web coverage"
   },
   "keywords": [
     "typescript",
@@ -23,8 +32,15 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "@eslint/js": "^9.23.0",
     "@types/node": "^24.0.0",
+    "eslint": "^9.23.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
     "tsx": "^4.20.0",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.28.0",
+    "vite": "^6.3.1",
+    "vitest": "^3.1.1"
   }
 }
